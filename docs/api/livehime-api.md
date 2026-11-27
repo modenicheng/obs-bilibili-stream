@@ -320,11 +320,12 @@ multi_user_conn.entrances, collaboration_live_display_info
 `lock_reason` 未下发)。登录链房间态(场次/锁定/进行中场次判据)以本端点为准。
 
 ### 证据: builder F-1802b1e60(字面量 `uId`+sign;派发回调=F-1802b3690)。
-仓库: `getRoomInfoByUid()` → `Bili::Parse::ParseRoomInfo()`(`src/bili_parsers.*`,离线单测 `tests/bili_parsers_test.cpp`)。
+仓库: `getRoomInfoByUid()` → `Bili::Parse::ParseRoomInfo()`(`src/bili_parsers.*`,离线单测 `tests/bili_parsers_test.cpp`);
+登录链房间态唯一端点(3.0.2 起无旧端点回退)。
 消费字段:`room_id`(number/string 皆可)、`live_status`、`title`、`lock_status`/`lock_time`/`lock_reason`
 (兼容解析簇名 `lock_status_v2`)、`parent_id`、`area_v2_id`、`area_v2_name`。**每次刷新只调一次**
-(旧版同一端点调两次);标题/分区以本响应为准回填本地镜像(用户在网页端改了标题,刷新即见)。
-无旧端点回退(3.0.2 已移除)。
+(旧版同一端点调两次)。面板房间行的房间名按本端点 `data.title` 服务端回写(换号/网页改名后刷新即更新,
+本地标题仅编辑草稿;服务端标题为空时不覆盖本地值),分区同理(`area_v2_id`/`parent_id`)。
 
 ## 3.4 getHomePageLiveVersion
 
